@@ -1,0 +1,51 @@
+﻿<!-- Navbar -->
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">BlogApp</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01"
+                    aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarColor01">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">
+                            Home
+                            <span class="visually-hidden">(current)</span>
+                        </a>
+                    </li>
+
+                    <!-- Category Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoryDropdown" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Category
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="categoryDropdown">
+                            <li><a class="dropdown-item" href="/Post/Index?categoryId=1">Technology</a></li>
+                            <li><a class="dropdown-item" href="/Post/Index?categoryId=2">Health</a></li>
+                            <li><a class="dropdown-item" href="/Post/Index?categoryId=3">LifeStyle</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- Login/Register buttons -->
+                <div class="d-flex gap-2">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+
+                        <a class="btn btn-outline-light" href="/Auth/Logout">Logout</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-light" href="/Auth/Login">Login</a>
+                        <a class="btn btn-outline-light" href="/Auth/Register">Register</a>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</header>

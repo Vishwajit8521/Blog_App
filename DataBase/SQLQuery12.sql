@@ -1,0 +1,2 @@
+ALTER TABLE Comments
+DROP COLUMN CommentId;

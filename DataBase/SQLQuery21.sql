@@ -1,0 +1,6 @@
+SELECT TOP (1000) [Id]
+      ,[UserName]
+      ,[CommentDate]
+      ,[Content]
+      ,[PostId]
+  FROM [BlogApp_db].[dbo].[Comments]
